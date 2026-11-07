@@ -219,7 +219,14 @@ function(_install_qt_dlls exe_name)
 	endif()
 	install(CODE
 		"
-			if(\${BUILD_TYPE} STREQUAL \"Debug\")
+			# CPack passes the config in BUILD_TYPE; a plain `cmake --install` sets
+			# CMAKE_INSTALL_CONFIG_NAME instead. Read whichever is populated, or the
+			# unquoted expansion breaks the if() when neither is.
+			set(_cfg \"\${BUILD_TYPE}\")
+			if(NOT _cfg)
+				set(_cfg \"\${CMAKE_INSTALL_CONFIG_NAME}\")
+			endif()
+			if(_cfg STREQUAL \"Debug\")
 				message(\"Deploying Debug Qt dlls for ${exe_name}...\")
 				execute_process(
 					COMMAND \"${deployqtexe}\"
