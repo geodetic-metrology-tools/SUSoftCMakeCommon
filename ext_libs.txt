@@ -34,6 +34,7 @@ endif()
 set(EIGEN_INCLUDE_PATH					"${EXT_LIB_PATH}/eigen")
 set(TCLAP_INCLUDE_PATH					"${EXT_LIB_PATH}/tclap/include")
 set(TUT_INCLUDE_PATH					"${EXT_LIB_PATH}/tut-framework/include")
+set(GDAL_DIR							"${EXT_LIB_PATH}/OSGeo4W/apps/gdal-dev/lib/cmake/gdal")
 
 ##########################################
 #
